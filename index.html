@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf5ef">
+<title>Convite de 15 anos</title>
+<link rel="stylesheet" href="estilo.css">
+<script defer src="config.js"></script><script defer src="convite.js"></script>
+</head>
+<body>
+<div id="capa" hidden>
+<div class="envelope">
+<div class="assinatura"><span data-nome></span><small>15 anos</small></div>
+<div class="aba a1" aria-hidden="true"></div>
+<div class="aba a2" aria-hidden="true"></div>
+<button id="abrir" aria-label="Toque na borboleta para abrir o convite">
+<svg class="toque" viewBox="0 0 260 260" aria-hidden="true">
+<defs><path id="arco" d="M130 231 A101 101 0 0 1 130 29"/></defs>
+<text><textPath href="#arco" startOffset="50%" text-anchor="middle">✦  TOQUE NA BORBOLETA  ✦</textPath></text></svg></button>
+</div>
+<div class="voo" aria-hidden="true"><div class="joia"><i></i><i></i></div></div>
+</div>
+<main tabindex="-1">
+<section class="hero"><div class="mini fada" aria-hidden="true"></div>
+<div class="grupo">
+<svg class="coroa" viewBox="0 0 120 65" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.45" stroke-linejoin="round">
+<path d="M21 49 Q18 34 7 21 Q37 52 30 16 Q48 50 60 9 Q72 50 90 16 Q83 52 113 21 Q102 34 99 49 Q60 43 21 49Z M22 54 Q60 48 98 54 M23 59 Q60 53 97 59"/>
+<path d="M60 23 65 33 60 42 55 33Z M21 35 30 43 34 35 M99 35 90 43 86 35"/>
+<g fill="currentColor"><circle cx="6" cy="19" r="2"/><circle cx="30" cy="13" r="2"/><circle cx="90" cy="13" r="2"/><circle cx="114" cy="19" r="2"/><path d="M60 1 63 6 60 11 57 6Z"/></g></svg>
+<p class="rotulo">Meus quinze anos</p><span class="brilho" aria-hidden="true">✦</span>
+<h1 data-nome></h1>
+<p id="data"></p>
+<a href="#festa" class="descer">Descubra os detalhes <span aria-hidden="true">↓</span></a>
+</div></section>
+<section id="festa">
+<figure hidden><img id="foto" alt=""></figure>
+<p id="frase"></p>
+<div class="mini" aria-hidden="true"></div>
+<p class="rotulo" id="dia"></p>
+<h2 id="quando"></h2>
+<p id="hora"></p>
+<div id="contador"></div>
+<button class="link" id="salvar">Salvar na agenda</button>
+</section>
+<section class="local">
+<svg aria-hidden="true" class="pin" viewBox="0 0 50 58" fill="none" stroke="#ecd6a3" stroke-width="1.4"><path d="M25 53C20 45 6 32 6 21a19 19 0 0 1 38 0C44 32 30 45 25 53Z"/><path d="M25 10Q26 20 36 21Q26 22 25 32Q24 22 14 21Q24 20 25 10Z" fill="#ecd6a3"/></svg>
+<p class="rotulo">Onde vamos celebrar</p>
+<h2 id="local"></h2>
+<p id="endereco"></p>
+<a id="mapa" class="botao" target="_blank" rel="noopener noreferrer">Como chegar ↗</a>
+</section>
+<section class="extras"><div class="arabesco" aria-hidden="true">✦</div>
+<h2>Antes da festa</h2>
+<details><summary>O que vestir?</summary><p id="traje"></p><p id="orientacao"></p></details>
+<details><summary>Ideias de presentes</summary><p>O melhor presente é ter você comigo. Se quiser uma dica, aqui vão algumas coisas que eu adoro.</p><ul id="presentes"></ul></details>
+</section>
+<section id="presenca"><div class="mini" aria-hidden="true"></div>
+<p class="rotulo">Posso contar com você?</p>
+<h2>Confirme sua presença</h2>
+<p id="prazo"></p>
+<form>
+<label for="nome">Seu nome completo</label>
+<input id="nome" autocomplete="name" maxlength="90" required pattern=".*\S.*" placeholder="Como você se chama?">
+<fieldset><legend>Você vai à festa?</legend>
+<label><input type="radio" name="resposta" value="sim" checked> Vou sim!</label>
+<label><input type="radio" name="resposta" value="nao"> Não poderei ir</label>
+</fieldset>
+<label for="recado">Recado para <span data-nome></span> (opcional)</label>
+<textarea id="recado" rows="3" maxlength="320"></textarea>
+<p class="aviso" id="aviso"></p>
+<button class="botao" id="enviar">Ver minha resposta</button>
+<p id="resultado" role="status" hidden></p>
+</form>
+</section>
+<footer><svg class="coroa" viewBox="0 0 120 65" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.45" stroke-linejoin="round">
+<path d="M21 49 Q18 34 7 21 Q37 52 30 16 Q48 50 60 9 Q72 50 90 16 Q83 52 113 21 Q102 34 99 49 Q60 43 21 49Z M22 54 Q60 48 98 54 M23 59 Q60 53 97 59"/>
+<path d="M60 23 65 33 60 42 55 33Z M21 35 30 43 34 35 M99 35 90 43 86 35"/>
+<g fill="currentColor"><circle cx="6" cy="19" r="2"/><circle cx="30" cy="13" r="2"/><circle cx="90" cy="13" r="2"/><circle cx="114" cy="19" r="2"/><path d="M60 1 63 6 60 11 57 6Z"/></g></svg>Com carinho,<strong data-nome></strong><button class="link" id="rever">Rever abertura</button><small id="marca"></small></footer>
+</main>
+<audio id="som" loop preload="none"></audio><button id="audio" hidden>Ativar som</button>
+<noscript>Ative o JavaScript para visualizar o convite.</noscript>
+</body></html>
